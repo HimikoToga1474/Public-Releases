@@ -272,6 +272,30 @@ local Helper = {}; do
         return nil, "Services not found";
     end;
 
+	function Helper:GetServiceBackupa(Service)
+        local Services = self:GetServices();
+
+        if Services then
+            local ServiceContents;-- = Services[Service];
+
+			for i,v in pairs(Services) do
+				if v == Service then
+					ServiceContents = Services[i]
+				end
+			end
+
+            if ServiceContents then
+                self.ServiceContents = ServiceContents;
+
+                return self.ServiceContents;
+            end
+
+            return nil, "Service not found";
+        end
+
+        return nil, "Services not found";
+    end;
+
 	function Helper:DumpKnit()
 		local Controllers = self:GetControllers();
         local Services = self:GetServices();
