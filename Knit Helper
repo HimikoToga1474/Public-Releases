@@ -272,7 +272,7 @@ local Helper = {}; do
         return nil, "Services not found";
     end;
 
-	function Helper:GetServiceBackupa(Service)
+	function Helper:GetServiceBackups(Service)
         local Services = self:GetServices();
 
         if Services then
